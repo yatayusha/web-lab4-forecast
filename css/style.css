@@ -1,0 +1,157 @@
+:root {
+    --bg: #eef3f9;
+    --surface: #ffffff;
+    --text: #1c2733;
+    --muted: #6b7a89;
+    --accent: #3b82f6;
+    --accent-dark: #2563eb;
+    --error: #d93b3b;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(20, 40, 70, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.header__title { margin: 0; font-size: 1.4rem; }
+
+.main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* кнопки */
+.btn {
+    padding: 10px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--primary:hover { background: var(--accent-dark); }
+
+/* вкладки */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tab, .tab-add {
+    padding: 8px 14px;
+    border: 1px solid #cfd9e5;
+    border-radius: 999px;
+    background: var(--surface);
+    font: inherit;
+    cursor: pointer;
+}
+
+.tab--active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tab-add { border-style: dashed; color: var(--muted); }
+
+/* форма города */
+.city-form {
+    margin-bottom: 25px;
+    padding: 16px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.city-form__label { display: block; margin-bottom: 8px; font-weight: 600; }
+.city-form__row { display: flex; gap: 8px; }
+.city-form__error { margin: 8px 0 0; color: var(--error); font-size: 0.9rem; }
+
+.autocomplete { position: relative; flex: 1; min-width: 0; }
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfd9e5;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.autocomplete__list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 10;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid #cfd9e5;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+
+.autocomplete__item { padding: 8px 12px; cursor: pointer; }
+.autocomplete__item:hover { background: var(--bg); }
+
+/* состояния */
+.state {
+  padding: 24px;
+  text-align: center;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.state--error { color: var(--error); }
+
+/* карточки прогноза */
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  padding: 20px;
+  text-align: center;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card--today { border: 2px solid var(--accent); }
+.card__day { margin: 0 0 8px; font-size: 1.1rem; }
+.card__icon { font-size: 3rem; }
+.card__temp { margin: 8px 0; font-size: 2rem; font-weight: 700; }
+.card__desc { margin: 0 0 8px; }
+.card__meta { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+/* адаптив */
+@media (max-width: 720px) {
+  .forecast { grid-template-columns: 1fr; }
+  .header { flex-wrap: wrap; }
+  .header__title { font-size: 1.2rem; }
+}
+@media (max-width: 480px) {
+  .main { padding: 12px; }
+  .city-form__row { flex-direction: column; }
+}
