@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Прогноз погоды</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__title">Прогноз погоды</h1>
+        <button class="btn" id="refresh-btn" type="button">Обновить</button>
+    </header>
+
+    <main class="main">
+    <nav class="tabs" id="tabs" aria-label="Города">
+      <button class="tab-add" id="add-city-btn" type="button">+ Добавить город</button>
+    </nav>
+
+    <form class="city-form" id="city-form" autocomplete="off" novalidate hidden>
+      <label class="city-form__label" for="city-input">Город</label>
+      <div class="city-form__row">
+        <div class="autocomplete">
+          <input class="input" id="city-input" type="text" placeholder="Начните вводить название">
+          <ul class="autocomplete__list" id="city-suggestions" hidden></ul>
+        </div>
+        <button class="btn btn--primary" type="submit">Добавить</button>
+      </div>
+      <p class="city-form__error" id="city-error" hidden>Такой город не найден</p>
+    </form>
+
+    <div class="state state--loading" id="state-loading" hidden>Загрузка...</div>
+    <div class="state state--error" id="state-error" hidden>
+      <p>Не удалось получить прогноз</p>
+      <button class="btn" id="retry-btn" type="button">Повторить</button>
+    </div>
+
+    <section class="forecast" id="forecast" hidden></section>
+  </main>
+    <script type="module" src="js/main.js"></script>
+</body>
